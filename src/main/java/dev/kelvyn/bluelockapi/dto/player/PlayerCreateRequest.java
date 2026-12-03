@@ -1,0 +1,33 @@
+package dev.kelvyn.bluelockapi.dto.player;
+
+import java.math.BigDecimal;
+
+import dev.kelvyn.bluelockapi.enums.PlayerPosition;
+import lombok.*;
+
+@Builder
+@Getter 
+@Setter
+@NoArgsConstructor 
+@AllArgsConstructor 
+public class PlayerCreateRequest {
+
+    private String name;
+    private String nationality;
+    private Integer age;
+    private BigDecimal height;
+    private PlayerPosition playerPosition;
+    private BigDecimal salary;
+    private Boolean retiree;
+
+    private Integer overall;
+    private Integer shoot;
+    private Integer acceleration;
+    private Integer velocity;
+    private Integer agility;
+    private Integer defence;
+    private Integer pass;
+    private Integer dribble;
+
+    private Long clubId;
+}

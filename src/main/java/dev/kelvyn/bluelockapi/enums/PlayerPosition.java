@@ -1,4 +1,4 @@
-package kelvyn.dev.blue_lock_api.database.enums;
+package dev.kelvyn.bluelockapi.enums;
 
 import lombok.Getter;
 

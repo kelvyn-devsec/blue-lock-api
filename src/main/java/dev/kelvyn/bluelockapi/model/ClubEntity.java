@@ -1,5 +1,6 @@
-package kelvyn.dev.blue_lock_api.database.model;
+package dev.kelvyn.bluelockapi.model;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
@@ -14,6 +15,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import lombok.*;
 
 @Entity
@@ -22,29 +24,38 @@ import lombok.*;
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @NoArgsConstructor
 @AllArgsConstructor
-public class Club{
+public class ClubEntity{
     @Id 
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @EqualsAndHashCode.Include
     private Long id;
     
+    //Information
     private String name;
-
+    private String stadium;
     @Column(name = "foundation_date", updatable = false)
     private LocalDate foundationDate;
 
-    private Integer overral;
+    //Finances
+    private BigDecimal revenue;
+    private BigDecimal expenses;
 
-    private Integer pontos;
-    private Integer partidas;
-    private Integer vitorias;
-    private Integer empates;
-    private Integer derrotas;
+    //Simulation
+    private Integer overall;
 
-    @OneToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, }, mappedBy = "team", fetch = FetchType.LAZY)
-    private Set<Player> players = new HashSet<>();
+    private Integer points;
+    private Integer matches;
+    private Integer victories;
+    private Integer draws;
+    private Integer losses;
+
+    @OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST}, fetch = FetchType.LAZY, mappedBy = "club")
+    private ManagerEntity manager;
+
+    @OneToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE, }, mappedBy = "club", fetch = FetchType.LAZY)
+    private Set<PlayerEntity> players = new HashSet<>();
 
     @ManyToOne
-    @JoinColumn(name = "campeonato_id")
-    private Championship campeonato;
+    @JoinColumn(name = "championship_id")
+    private Championship championship;
 }

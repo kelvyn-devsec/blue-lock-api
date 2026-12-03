@@ -1,4 +1,4 @@
-package kelvyn.dev.blue_lock_api.database.model;
+package dev.kelvyn.bluelockapi.model;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -10,19 +10,27 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
+import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity 
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Championship {
     @Id 
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @EqualsAndHashCode.Include
     private Long id;
 
-    @OneToMany(mappedBy = "campeonato", cascade = {CascadeType.MERGE, CascadeType.PERSIST}, fetch = FetchType.LAZY)
-    private Set<Club> clubs = new HashSet<>();
+    private String name;
+    private String description;
 
-    @OneToMany(mappedBy = "championship", cascade = {CascadeType.MERGE, CascadeType.PERSIST}, fetch = FetchType.LAZY)
-    private Set<Player> players = new HashSet<>();
+    @OneToMany(mappedBy = "championship", cascade = {CascadeType.MERGE, CascadeType.PERSIST,}, fetch = FetchType.LAZY)
+    private Set<ClubEntity> club = new HashSet<>();
 }

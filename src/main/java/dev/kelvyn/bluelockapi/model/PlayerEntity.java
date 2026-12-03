@@ -1,8 +1,10 @@
 
-package kelvyn.dev.blue_lock_api.database.model;
+package dev.kelvyn.bluelockapi.model;
 
 import java.math.BigDecimal;
 
+import dev.kelvyn.bluelockapi.enums.PlayerPosition;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -13,7 +15,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import kelvyn.dev.blue_lock_api.database.enums.PlayerPosition;
 import lombok.*;
 
 @Entity
@@ -22,23 +23,22 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-public class Player {
+public class PlayerEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @EqualsAndHashCode.Include
     private Long id;
 
-    
-    @Column(length = 200)
     private String name;
     private String nationality;
     private Integer age;
     private BigDecimal height;
-    
     @Enumerated(EnumType.STRING)
+    @Column(name = "player_position")
     private PlayerPosition playerPosition;
-
+    private BigDecimal salary;
+    private Boolean retiree;
 
     private Integer overall;
     private Integer shoot;
@@ -49,11 +49,7 @@ public class Player {
     private Integer pass;
     private Integer dribble;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "team_id")
-    private Club team;
-
-    @ManyToOne (fetch = FetchType.LAZY)
-    @JoinColumn( name = "championship_id")
-    private Championship championship;
+    @ManyToOne(fetch = FetchType.LAZY, cascade = {CascadeType.MERGE, CascadeType.PERSIST})
+    @JoinColumn(name = "club_id")
+    private ClubEntity club;
 }

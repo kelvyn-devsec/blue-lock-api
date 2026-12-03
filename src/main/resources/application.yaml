@@ -1,3 +1,14 @@
 spring:
-        application:
-            name: blue-lock-api
+    config:
+        import: 
+    application:
+        name: blue-lock-api
+    datasource:
+        driver-class-name: org.postgresql.Driver
+        username: postgres
+        password: 34222682@!Aa
+        url: jdbc:postgresql://localhost:5432/blue_lock_db
+    jpa:
+        hibernate:
+            ddl-auto: update
+        show-sql: true
