@@ -35,6 +35,7 @@ public class ChampionshipService {
         championshipRepository.save(championshipEntity);
 
         return ChampionshipCreateResponse.builder()
+        .id(championshipEntity.getId())
         .name(championshipEntity.getName())
         .description(championshipEntity.getDescription())
         .build();

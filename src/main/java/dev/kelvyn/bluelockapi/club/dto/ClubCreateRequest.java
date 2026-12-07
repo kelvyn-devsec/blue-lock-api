@@ -1,33 +1,30 @@
 package dev.kelvyn.bluelockapi.club.dto;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.Set;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Getter 
-@Setter 
-@NoArgsConstructor 
-@AllArgsConstructor 
-@Builder 
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class ClubCreateRequest {
     private String name;
+    private String stadium;
     private LocalDate foundationDate;
-
-    private Integer overral;
-
-    private Integer pontos;
-    private Integer partidas;
-    private Integer derrotas;
-    private Integer vitorias;
-    private Integer empates;
-    private Integer golsMarcados;
-    private Integer golsSofridos;
-    private Integer saldoGols;
-
-
-    @Builder.Default
-    private Set<Long> playersIds = new HashSet<>();
-    private Long campeonatoId;
+    private BigDecimal revenue;
+    private BigDecimal expenses;
+    private Integer overall;
+    private Integer points;
+    private Integer matches;
+    private Integer victories;
+    private Integer draws;
+    private Integer losses;
+    private Long championshipId;
 }

@@ -6,7 +6,7 @@ spring:
     datasource:
         driver-class-name: org.postgresql.Driver
         username: postgres
-        password: 34222682@!Aa
+        password: postgres
         url: jdbc:postgresql://localhost:5432/blue_lock_db
     jpa:
         hibernate:
