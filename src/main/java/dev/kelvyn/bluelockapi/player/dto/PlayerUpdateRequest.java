@@ -24,7 +24,7 @@ public class PlayerUpdateRequest {
     private Integer shoot;
     private Integer acceleration;
     private Integer velocity;
-    private Integer agility;
+    private Integer psyical;
     private Integer defence;
     private Integer pass;
     private Integer dribble;

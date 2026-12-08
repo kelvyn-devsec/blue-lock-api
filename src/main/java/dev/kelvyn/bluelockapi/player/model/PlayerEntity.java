@@ -34,6 +34,7 @@ public class PlayerEntity {
     private Long id;
 
     private String name;
+
     private String nationality;
     private Integer age;
     private BigDecimal height;
@@ -47,7 +48,7 @@ public class PlayerEntity {
     private Integer shoot;
     private Integer acceleration;
     private Integer velocity;
-    private Integer agility;
+    private Integer physical;
     private Integer defence;
     private Integer pass;
     private Integer dribble;

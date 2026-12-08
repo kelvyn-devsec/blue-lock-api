@@ -1,9 +1,11 @@
 package dev.kelvyn.bluelockapi.championship.model;
 
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
 import dev.kelvyn.bluelockapi.club.model.ClubEntity;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -30,8 +32,16 @@ public class ChampionshipEntity {
     @EqualsAndHashCode.Include
     private Long id;
 
+    @Column(nullable = false)
     private String name;
     private String description;
+
+    @Column(nullable = false, name = "year_edition")
+    private LocalDate yearEdition;
+
+    // REVISAR ESSE ATRIBUTO PARA USAR ALGO MAIS DEFINIDO
+    @Column(name = "country_code", nullable = false)
+    private String countryCode;
 
     @OneToMany(mappedBy = "championship", fetch = FetchType.LAZY)
     @Builder.Default

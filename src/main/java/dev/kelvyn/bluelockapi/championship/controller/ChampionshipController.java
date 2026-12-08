@@ -35,17 +35,18 @@ public class ChampionshipController {
     
     @PostMapping
     @ResponseStatus(code = HttpStatus.CREATED)
-    public ChampionshipCreateResponse post(@RequestBody ChampionshipCreateRequest request, Long id) {
+    public ChampionshipCreateResponse post(@RequestBody ChampionshipCreateRequest request) {
         return championshipService.create(request);
     }
     
     @PutMapping("/{id}")
-    @ResponseStatus
+    @ResponseStatus(code = HttpStatus.OK)
     public ChampionshipUpdateResponse put(@PathVariable Long id, @RequestBody ChampionshipUpdateRequest request) {
         return championshipService.update(request, id);
     }
 
     @DeleteMapping("/{id}")
+    @ResponseStatus (code = HttpStatus.NO_CONTENT)
     public void deleteMethodName(@PathVariable Long id){
         championshipService.delete(id);
     }

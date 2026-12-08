@@ -56,6 +56,8 @@ public class ChampionshipService {
             chEntity.setDescription(request.getDescription());
         }
 
+        championshipRepository.save(chEntity);
+
         return ChampionshipUpdateResponse.builder()
         .name(request.getName())
         .description(request.getDescription())
