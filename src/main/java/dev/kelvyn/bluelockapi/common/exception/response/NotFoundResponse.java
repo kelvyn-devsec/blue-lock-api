@@ -1,4 +1,4 @@
-package dev.kelvyn.bluelockapi.exception.response;
+package dev.kelvyn.bluelockapi.common.exception.response;
 
 import lombok.*;
 

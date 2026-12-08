@@ -40,7 +40,7 @@ public class ChampionshipEntity {
     private LocalDate yearEdition;
 
     // REVISAR ESSE ATRIBUTO PARA USAR ALGO MAIS DEFINIDO
-    @Column(name = "country_code", nullable = false)
+    @Column(name = "country_code", nullable = false, length = 2)
     private String countryCode;
 
     @OneToMany(mappedBy = "championship", fetch = FetchType.LAZY)

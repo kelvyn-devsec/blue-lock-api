@@ -1,4 +1,4 @@
-package dev.kelvyn.bluelockapi.exception.handler;
+package dev.kelvyn.bluelockapi.common.exception.handler;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -6,8 +6,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import dev.kelvyn.bluelockapi.exception.custom.NotFoundException;
-import dev.kelvyn.bluelockapi.exception.response.NotFoundResponse;
+import dev.kelvyn.bluelockapi.common.exception.custom.NotFoundException;
+import dev.kelvyn.bluelockapi.common.exception.response.NotFoundResponse;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {

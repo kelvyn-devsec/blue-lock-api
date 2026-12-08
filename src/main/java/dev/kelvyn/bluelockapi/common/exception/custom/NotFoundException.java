@@ -1,4 +1,4 @@
-package dev.kelvyn.bluelockapi.exception.custom;
+package dev.kelvyn.bluelockapi.common.exception.custom;
 
 
 public class NotFoundException extends RuntimeException {

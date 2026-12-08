@@ -24,14 +24,14 @@ public class PlayerService {
     
     //Salvar
     public PlayerCreateResponse create(PlayerCreateRequest request) {
-    ClubEntity playerClub = clubRepository.findById(request.getClubId()).orElseThrow();
+        ClubEntity playerClub = clubRepository.findById(request.getClubId()).orElseThrow();
 
-    PlayerEntity player = playerMapper.requestCreateEntity(request);
-    player.setClub(playerClub);
+        PlayerEntity player = playerMapper.requestCreateEntity(request);
+        player.setClub(playerClub);
 
-    PlayerEntity savedPlayer = playerRepository.save(player);
+        PlayerEntity savedPlayer = playerRepository.save(player);
 
-    return playerMapper.responseCreateEntity(savedPlayer);
+        return playerMapper.responseCreateEntity(savedPlayer);
     }
 
     public String delete(Long id){
@@ -48,9 +48,6 @@ public class PlayerService {
         if(request.getClubId() != null){
             ClubEntity club = clubRepository.findById(request.getClubId()).orElseThrow();
             player.setClub(club);
-        }
-        else{
-            player.setClub(null);
         }
 
         playerRepository.save(player);

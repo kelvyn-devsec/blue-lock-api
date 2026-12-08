@@ -35,6 +35,7 @@ public class PlayerEntity {
 
     private String name;
 
+    @Column(length = 2, nullable = false)
     private String nationality;
     private Integer age;
     private BigDecimal height;
