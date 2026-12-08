@@ -14,4 +14,6 @@ import lombok.Setter;
 public class ChampionshipCreateRequest {
     private String name;
     private String description;
+    private String yearEdition;
+    private String countryCode;
 }

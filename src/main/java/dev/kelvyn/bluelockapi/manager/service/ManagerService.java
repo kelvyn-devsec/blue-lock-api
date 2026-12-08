@@ -29,8 +29,10 @@ public class ManagerService {
         return ManagerSearchResponse.builder()
                 .id(manager.getId())
                 .name(manager.getName())
+                .nationality(manager.getNationality())
                 .age(manager.getAge())
                 .salary(manager.getSalary())
+                .overall(manager.getOverral())
                 .clubId(manager.getClub() == null ? null : manager.getClub().getId())
                 .build();
     }
@@ -42,8 +44,10 @@ public class ManagerService {
 
         ManagerEntity manager = ManagerEntity.builder()
                 .name(request.getName())
+                .nationality(request.getNationality())
                 .age(request.getAge())
                 .salary(request.getSalary())
+                .overral(request.getOverall())
                 .club(club)
                 .build();
 
@@ -52,8 +56,10 @@ public class ManagerService {
         return ManagerCreateResponse.builder()
                 .id(manager.getId())
                 .name(manager.getName())
+                .nationality(manager.getNationality())
                 .age(manager.getAge())
                 .salary(manager.getSalary())
+                .overall(manager.getOverral())
                 .clubId(manager.getClub() == null ? null : manager.getClub().getId())
                 .build();
     }
@@ -63,8 +69,10 @@ public class ManagerService {
         ManagerEntity manager = managerRepository.findById(id).orElseThrow();
 
         if (request.getName() != null) manager.setName(request.getName());
+        if (request.getNationality() != null) manager.setNationality(request.getNationality());
         if (request.getAge() != null) manager.setAge(request.getAge());
         if (request.getSalary() != null) manager.setSalary(request.getSalary());
+        if (request.getOverall() != null) manager.setOverral(request.getOverall());
 
         ClubEntity club = request.getClubId() == null
                 ? null
@@ -76,8 +84,10 @@ public class ManagerService {
         return ManagerUpdateResponse.builder()
                 .id(manager.getId())
                 .name(manager.getName())
+                .nationality(manager.getNationality())
                 .age(manager.getAge())
                 .salary(manager.getSalary())
+                .overall(manager.getOverral())
                 .clubId(manager.getClub() == null ? null : manager.getClub().getId())
                 .build();
     }

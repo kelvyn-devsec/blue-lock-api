@@ -17,5 +17,15 @@ public class PlayerUpdateResponse {
     private Integer age;
     private BigDecimal height;
     private PlayerPosition playerPosition;
+    private BigDecimal salary;
+    private Boolean retiree;
     private Integer overall;
+    private Integer shoot;
+    private Integer acceleration;
+    private Integer velocity;
+    private Integer physical;
+    private Integer defence;
+    private Integer pass;
+    private Integer dribble;
+    private Long clubId;
 }

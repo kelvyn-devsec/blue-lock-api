@@ -15,4 +15,6 @@ public class ChampionshipCreateResponse {
     private Long id;
     private String name;
     private String description;
+    private String yearEdition;
+    private String countryCode;
 }

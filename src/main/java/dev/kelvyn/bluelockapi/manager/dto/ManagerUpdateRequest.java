@@ -15,7 +15,9 @@ import lombok.Setter;
 @AllArgsConstructor
 public class ManagerUpdateRequest {
     private String name;
+    private String nationality;
     private Integer age;
     private BigDecimal salary;
+    private BigDecimal overall;
     private Long clubId;
 }

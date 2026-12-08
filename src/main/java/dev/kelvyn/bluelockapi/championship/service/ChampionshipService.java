@@ -23,6 +23,8 @@ public class ChampionshipService {
         .id(championship.getId())
         .name(championship.getName())
         .description(championship.getDescription())
+        .yearEdition(championship.getYearEdition())
+        .countryCode(championship.getCountryCode())
         .build();
     }
 
@@ -30,14 +32,18 @@ public class ChampionshipService {
         ChampionshipEntity championshipEntity = ChampionshipEntity.builder()
         .name(request.getName())
         .description(request.getDescription())
+        .yearEdition(request.getYearEdition())
+        .countryCode(request.getCountryCode())
         .build();
 
-        championshipRepository.save(championshipEntity);
+        championshipEntity = championshipRepository.save(championshipEntity);
 
         return ChampionshipCreateResponse.builder()
         .id(championshipEntity.getId())
         .name(championshipEntity.getName())
         .description(championshipEntity.getDescription())
+        .yearEdition(championshipEntity.getYearEdition())
+        .countryCode(championshipEntity.getCountryCode())
         .build();
     }
 
@@ -49,18 +55,27 @@ public class ChampionshipService {
     public ChampionshipUpdateResponse update(ChampionshipUpdateRequest request, Long id){
         ChampionshipEntity chEntity = championshipRepository.findById(id).orElseThrow();
 
-        if(chEntity.getName() != null){
+        if(request.getName() != null){
             chEntity.setName(request.getName());
         }
-        if(chEntity.getDescription() != null){
+        if(request.getDescription() != null){
             chEntity.setDescription(request.getDescription());
         }
+        if(request.getYearEdition() != null){
+            chEntity.setYearEdition(request.getYearEdition());
+        }
+        if(request.getCountryCode() != null){
+            chEntity.setCountryCode(request.getCountryCode());
+        }
 
-        championshipRepository.save(chEntity);
+        chEntity = championshipRepository.save(chEntity);
 
         return ChampionshipUpdateResponse.builder()
-        .name(request.getName())
-        .description(request.getDescription())
+        .id(chEntity.getId())
+        .name(chEntity.getName())
+        .description(chEntity.getDescription())
+        .yearEdition(chEntity.getYearEdition())
+        .countryCode(chEntity.getCountryCode())
         .build();
     }
 }

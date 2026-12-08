@@ -20,11 +20,10 @@ public class PlayerCreateRequest {
     private BigDecimal salary;
     private Boolean retiree;
 
-    private Integer overall;
     private Integer shoot;
     private Integer acceleration;
     private Integer velocity;
-    private Integer agility;
+    private Integer physical;
     private Integer defence;
     private Integer pass;
     private Integer dribble;

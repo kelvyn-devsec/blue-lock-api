@@ -25,6 +25,7 @@ public interface PlayerMapper {
     @Mapping(target = "club", ignore = true)
     PlayerEntity requestCreateEntity(PlayerCreateRequest request );
 
+    @Mapping(target = "clubId", source = "club.id")
     PlayerCreateResponse responseCreateEntity(PlayerEntity playerEntity);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)

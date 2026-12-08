@@ -16,7 +16,9 @@ import lombok.Setter;
 public class ManagerUpdateResponse {
     private Long id;
     private String name;
+    private String nationality;
     private Integer age;
     private BigDecimal salary;
+    private BigDecimal overall;
     private Long clubId;
 }

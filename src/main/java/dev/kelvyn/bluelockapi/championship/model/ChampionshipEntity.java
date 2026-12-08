@@ -1,6 +1,5 @@
 package dev.kelvyn.bluelockapi.championship.model;
 
-import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -37,7 +36,7 @@ public class ChampionshipEntity {
     private String description;
 
     @Column(nullable = false, name = "year_edition")
-    private LocalDate yearEdition;
+    private String yearEdition;
 
     // REVISAR ESSE ATRIBUTO PARA USAR ALGO MAIS DEFINIDO
     @Column(name = "country_code", nullable = false, length = 2)

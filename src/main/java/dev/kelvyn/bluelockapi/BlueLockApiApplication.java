@@ -16,5 +16,4 @@ public class BlueLockApiApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(BlueLockApiApplication.class, args);
 	}
-
 }

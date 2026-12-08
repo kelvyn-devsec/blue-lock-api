@@ -1,5 +1,7 @@
 package dev.kelvyn.bluelockapi.player.service;
 
+import java.math.BigDecimal;
+
 import org.springframework.stereotype.Service;
 
 import dev.kelvyn.bluelockapi.club.model.ClubEntity;
@@ -9,6 +11,7 @@ import dev.kelvyn.bluelockapi.player.dto.PlayerCreateResponse;
 import dev.kelvyn.bluelockapi.player.dto.PlayerSearchResponse;
 import dev.kelvyn.bluelockapi.player.dto.PlayerUpdateRequest;
 import dev.kelvyn.bluelockapi.player.dto.PlayerUpdateResponse;
+import dev.kelvyn.bluelockapi.player.enums.PlayerPosition;
 import dev.kelvyn.bluelockapi.player.mapper.PlayerMapper;
 import dev.kelvyn.bluelockapi.player.model.PlayerEntity;
 import dev.kelvyn.bluelockapi.player.repository.PlayerRepository;
@@ -27,6 +30,18 @@ public class PlayerService {
         ClubEntity playerClub = clubRepository.findById(request.getClubId()).orElseThrow();
 
         PlayerEntity player = playerMapper.requestCreateEntity(request);
+        PlayerPosition pp = request.getPlayerPosition();
+
+        BigDecimal overralTotal = 
+        BigDecimal.valueOf(request.getShoot()).multiply(pp.getShoot())
+        .add(BigDecimal.valueOf(request.getAcceleration()).multiply(pp.getAcceleration()))
+        .add(BigDecimal.valueOf(request.getVelocity()).multiply(pp.getVelocity()))
+        .add(BigDecimal.valueOf(request.getPhysical()).multiply(pp.getPhysical()))
+        .add(BigDecimal.valueOf(request.getDefence()).multiply(pp.getDefence()))
+        .add(BigDecimal.valueOf(request.getPass()).multiply(pp.getPass()))
+        .add(BigDecimal.valueOf(request.getDribble()).multiply(pp.getDribble()));
+
+        player.setOverall(overralTotal.intValue());
         player.setClub(playerClub);
 
         PlayerEntity savedPlayer = playerRepository.save(player);
@@ -53,21 +68,22 @@ public class PlayerService {
         playerRepository.save(player);
 
         return PlayerUpdateResponse.builder()
-        .name(player.getName())
-        .age(player.getAge())
-        .nationality(player.getNationality())
-        .build();
+                .id(player.getId())
+                .name(player.getName())
+                .nationality(player.getNationality())
+                .age(player.getAge())
+                .build();
     }
 
     public PlayerSearchResponse search(Long id){
         PlayerEntity player = playerRepository.findById(id).orElseThrow();
 
         return PlayerSearchResponse.builder()
-        .name(player.getName())
-        .age(player.getAge())
-        .height(player.getHeight())
-        .nationality(player.getNationality())
-        .clubName(player.getClub().getName())
-        .build();
+                .id(player.getId())
+                .name(player.getName())
+                .nationality(player.getNationality())
+                .age(player.getAge())
+                .height(player.getHeight())
+                .build();
     }
 }

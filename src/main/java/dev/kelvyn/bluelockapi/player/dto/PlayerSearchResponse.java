@@ -24,10 +24,11 @@ public class PlayerSearchResponse {
     private Integer shoot;
     private Integer acceleration;
     private Integer velocity;
-    private Integer agility;
+    private Integer physical;
     private Integer defence;
     private Integer pass;
     private Integer dribble;
+    private Long clubId;
     private String clubName;
 }
 
